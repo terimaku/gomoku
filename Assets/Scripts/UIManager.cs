@@ -9,6 +9,7 @@ public class UIManager : MonoBehaviour
     [SerializeField] private TextMeshProUGUI winnertext;
     [SerializeField] private TextMeshProUGUI playerturntext;
     [SerializeField] private TextMeshProUGUI turntext;
+    [SerializeField] private TextMeshProUGUI forbiddentext;
 
     // マウス座標を盤面の整数座標に変換
     public Vector2Int TransPos(Vector3 mousePos)
@@ -45,11 +46,11 @@ public class UIManager : MonoBehaviour
     {
         if (turn == 0)
         {
-            playerturntext.text = "1P TURN";
+            playerturntext.text = "先攻";
         }
         else if (turn == 1)
         {
-            playerturntext.text = "2P TURN";
+            playerturntext.text = "後攻";
         }
     }
 
@@ -57,11 +58,11 @@ public class UIManager : MonoBehaviour
     {
         if (winner == 0)
         {
-            winnertext.text = "WINNER 1P";
+            winnertext.text = "先行 の 勝ち";
         }
         else if (winner == 1)
         {
-            winnertext.text = "WINNER 2P";
+            winnertext.text = "後攻 の 勝ち";
         }
 
         winnertext.gameObject.SetActive(true);
@@ -75,5 +76,15 @@ public class UIManager : MonoBehaviour
     public void DeleteWinner()
     {
         winnertext.gameObject.SetActive(false);
+    }
+
+    public void Forbidden()
+    {
+        forbiddentext.gameObject.SetActive(true);
+    }
+
+    public void DeleteForbidden()
+    {
+        forbiddentext.gameObject.SetActive(false);
     }
 }

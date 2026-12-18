@@ -718,8 +718,8 @@ MonoBehaviour:
       m_Calls: []
   m_text: "\u4E94\u76EE\u4E26\u3079"
   m_isRightToLeft: 0
-  m_fontAsset: {fileID: 11400000, guid: edfce99ccecefc84d9e9ac7f1e7b3d3d, type: 2}
-  m_sharedMaterial: {fileID: -1162380809744441322, guid: edfce99ccecefc84d9e9ac7f1e7b3d3d, type: 2}
+  m_fontAsset: {fileID: 11400000, guid: fffb9b970d00e8644af2114cf4deff08, type: 2}
+  m_sharedMaterial: {fileID: -1162380809744441322, guid: fffb9b970d00e8644af2114cf4deff08, type: 2}
   m_fontSharedMaterials: []
   m_fontMaterial: {fileID: 0}
   m_fontMaterials: []

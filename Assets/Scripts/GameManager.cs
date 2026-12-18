@@ -116,6 +116,7 @@ public class GameManager : MonoBehaviour
             // 配置失敗
             case 0:
                 Debug.Log("この場所には石を置けません。");
+                uimanager.DeleteForbidden();
                 return;
 
             // 勝利
@@ -123,21 +124,25 @@ public class GameManager : MonoBehaviour
                 //Debug.Log(playerturn == 0 ? "1Pの勝利" : "2Pの勝利");
                 uimanager.ShowWinner(turn % 2);
                 isGameFinished = true;
+                uimanager.DeleteForbidden();
                 break;
 
             // ゲーム続行
             case 2:
+                uimanager.DeleteForbidden();
                 break;
 
             // 引き分け
             case 3:
                 Debug.Log("引き分けです");
                 isGameFinished = true;
+                uimanager.DeleteForbidden();
                 break;
 
             // 禁じ手
             case 4:
                 Debug.Log("禁じ手です。");
+                uimanager.Forbidden();
                 return;
         }
 
@@ -230,6 +235,7 @@ public void ResetGame()
         turn = 0;
 
         boardmanager.ResetBoard();
+        uimanager.DeleteForbidden();
 
         foreach (GameObject stone in Stones)
         {
